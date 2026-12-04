@@ -1223,6 +1223,14 @@ namespace lfs::vis {
                         if (result.status == op::OperatorResult::RUNNING_MODAL) {
                             return;
                         }
+                    } else if (align_tool_ && align_tool_->isEnabled()) {
+                        op::OperatorProperties props;
+                        props.set("x", x);
+                        props.set("y", y);
+                        const auto result = op::operators().invoke(op::BuiltinOp::AlignPickPoint, &props);
+                        if (result.status != op::OperatorResult::CANCELLED) {
+                            return;
+                        }
                     }
                 }
                 break;
